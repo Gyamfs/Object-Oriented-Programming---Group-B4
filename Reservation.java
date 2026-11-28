@@ -1,30 +1,93 @@
 import java.time.LocalDateTime;
+
+//This class covers all kinds of reservation:
+
 public class Reservation {
-    private String reservationId, reservationType;
-    private LocalDateTime startTime, endTime;
+    private static int counter = 1;
+
+    private String reservationId;
+    private String reservationType; // "BOOK" or "SEAT"
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+    private String status;          // "ACTIVE" or "CANCELLED"
     private Member member;
     private Book book;
     private Seat seat;
-    private boolean active = true;
-    public Reservation(String id, Member member, Book book, LocalDateTime start, LocalDateTime end) {
-        reservationId = id; this.member = member; this.book = book;
-        reservationType = "Book"; startTime = start; endTime = end;
+
+    //create a book reservation
+    public Reservation(Member member, Book book) {
+        this.reservationId = "R" + counter++;
+        this.reservationType = "BOOK";
+        this.member = member;
+        this.book = book;
+        this.startTime = LocalDateTime.now();
+        this.status = "ACTIVE";
     }
-    public Reservation(String id, Member member, Seat seat, LocalDateTime start, LocalDateTime end) {
-        reservationId = id; this.member = member; this.seat = seat;
-        reservationType = "Seat"; startTime = start; endTime = end;
+    //create a seat reservation
+    public Reservation(Member member, Seat seat, LocalDateTime startTime, LocalDateTime endTime) {
+        this.reservationId = "R" + counter++;
+        this.reservationType = "SEAT";
+        this.member = member;
+        this.seat = seat;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.status = "ACTIVE";
     }
-    public String getReservationId() { return reservationId; }
-    public String getReservationType() { return reservationType; }
-    public Member getMember() { return member; }
-    public Book getBook() { return book; }
-    public Seat getSeat() { return seat; }
-    public LocalDateTime getStartTime() { return startTime; }
-    public LocalDateTime getEndTime() { return endTime; }
-    public boolean isActive() { return active; }
-    public void cancel() { active = false; }
+
+    // True if both are active seat bookings whose time windows overlap
+    public boolean overlaps(Reservation other) {
+        if (!isActive() || !other.isActive()
+                || endTime == null || other.endTime == null) {
+            return false;
+        }
+        return startTime.isBefore(other.endTime) && other.startTime.isBefore(endTime);
+    }
+
+    public void cancel() {
+        this.status = "CANCELLED";
+    }
+
+    public boolean isActive() {
+        return "ACTIVE".equals(status);
+    }
+
+    public String getReservationId() {
+        return reservationId;
+    }
+
+    public String getReservationType() {
+        return reservationType;
+    }
+
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
+    public LocalDateTime getEndTime() {
+        return endTime;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public Member getMember() {
+        return member;
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public Seat getSeat() {
+        return seat;
+    }
+
+    @Override
     public String toString() {
-        String item = book != null ? book.getTitle() : seat.getSeatId();
-        return reservationId + " | " + member.getName() + " | " + item + " | " + (active ? "Active" : "Cancelled");
+        String what = "BOOK".equals(reservationType)
+                ? "hold on \"" + book.getTitle() + "\""
+                : seat + " " + startTime.toLocalTime() + "-" + endTime.toLocalTime();
+        return reservationId + " " + member.getName() + ": " + what + " [" + status + "]";
     }
 }
