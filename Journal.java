@@ -1,8 +1,26 @@
 public class Journal extends Book {
-    private int volume;
-    public Journal(String id, String title, String author, int volume) {
-        super(id, title, author); this.volume = volume;
+    public static final int LOAN_DAYS = 7;
+
+    private String volume;
+
+    public Journal(String bookId, String title, String author, String volume) {
+        super(bookId, title, author);
+        this.volume = volume;
     }
-    public int getVolume() { return volume; }
-    @Override public int getLoanPeriodDays() { return 7; }
+
+    public String getVolume() {
+        return volume;
+    }
+
+    @Override
+    public int getLoanPeriodDays() {
+        return LOAN_DAYS;
+    }
+
+    // Journals are not allowed to use a member's last loan slot
+    @Override
+    public boolean canBeBorrowedBy(Member member) {
+        return super.canBeBorrowedBy(member)
+                && member.getActiveLoans() < member.getBorrowLimit() - 1;
+    }
 }
