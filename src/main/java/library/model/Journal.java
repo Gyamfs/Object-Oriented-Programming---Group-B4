@@ -1,3 +1,7 @@
+package library.model;
+
+
+
 public class Journal extends Book {
     public static final int LOAN_DAYS = 7;
 

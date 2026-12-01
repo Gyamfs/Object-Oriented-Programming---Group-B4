@@ -1,3 +1,5 @@
+package library.model;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -57,7 +59,7 @@ public class Seat {
         return true;
     }
 
-    void addBooking(Reservation reservation) {
+    public void addBooking(Reservation reservation) {
         bookings.add(reservation);
     }
 

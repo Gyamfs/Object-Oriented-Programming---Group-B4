@@ -1,6 +1,8 @@
+package library.model;
+
 import java.time.LocalDateTime;
 
-//This class covers all kinds of reservation:
+//This class covers both kinds of reservation:
 
 public class Reservation {
     private static int counter = 1;

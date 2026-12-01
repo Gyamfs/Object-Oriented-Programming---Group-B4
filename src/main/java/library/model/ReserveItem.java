@@ -1,3 +1,5 @@
+package library.model;
+
 public class ReserveItem extends Book {
     public static final int LOAN_DAYS = 1;
 
