@@ -1,3 +1,5 @@
+package library.model;
+
 //Abstract base class for everything in the catalogue.
 
 public abstract class Book {
